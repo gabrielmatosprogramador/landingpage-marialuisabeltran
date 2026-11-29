@@ -31,8 +31,8 @@
       <p>Modalidades de acompanhamento para diferentes momentos da sua jornada.</p>
     </div>
     <div class="plans-grid">
-      @for (plan of plans; track plan.name; let i = $index) {
-        <article class="plan" [class.featured]="i === 1">
+      @for (plan of plans; track plan.name) {
+        <article class="plan" [class.featured]="plan.recommended">
           <p class="eyebrow">{{ plan.eyebrow }}</p>
           <h3>{{ plan.name }}</h3>
           <p class="plan-description">{{ plan.description }}</p>
@@ -48,7 +48,9 @@
                 <strong>{{ plan.cashPrice ?? plan.price }}</strong>
                 <span>{{ plan.cashPrice ? 'à vista' : plan.pricePeriod }}</span>
               </p>
-              @if (plan.cashPrice) {
+              @if (plan.installments) {
+                <p class="plan-regular-price">ou {{ plan.installments }}</p>
+              } @else if (plan.cashPrice) {
                 <p class="plan-regular-price">Valor regular de {{ plan.price }}</p>
               }
             </div>
