@@ -73,7 +73,8 @@ export class App {
     },
     {
       name: 'Gold',
-      eyebrow: 'Continuidade no cuidado',
+      eyebrow: 'Plano recomendado',
+      recommended: true,
       description: 'Mais tempo para construir hábitos e acompanhar o seu processo.',
       features: [
         '90 dias de acompanhamento',
@@ -85,8 +86,8 @@ export class App {
         'Direito a 1 consulta e 2 retornos em 90 dias',
         '1 semana de planilha de treino online gratuita com profissional de educação física'
       ],
-      price: 'R$ 750',
-      cashPrice: 'R$ 700',
+      cashPrice: 'R$ 840',
+      installments: '3x de R$ 280',
       price2027: 'R$ 850',
       cashPrice2027: 'R$ 800'
     },
